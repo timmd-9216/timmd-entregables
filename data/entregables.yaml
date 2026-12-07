@@ -15,7 +15,8 @@ intro: 'Repositorio con el listado de los proyectos entregados por los alumnos d
   cuatrimestres.
 
 
-  Los entregables de los próximos cuatrimestres se suman a esta tabla mediante un **pull request** a este repositorio.
+  Para presentar un proyecto, el grupo abre **un solo pull request** en este repositorio y lo usa desde la primera
+  preentrega hasta la entrega formal.
 
   '
 proyectos:

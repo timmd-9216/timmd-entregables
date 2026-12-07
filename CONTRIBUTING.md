@@ -1,8 +1,8 @@
-# Cómo sumar tu proyecto al listado de entregables
+# Cómo entregar tu proyecto de TIMMD
 
-Este repositorio reúne los entregables de **TIMMD**. Si aprobaste el taller, tu proyecto puede quedar en la tabla del README para que los cuatrimestres siguientes lo **sigan, lo retomen, lo unifiquen con otros o construyan sobre él**.
+Este repositorio reúne los proyectos de **TIMMD** y es el punto de entrega desde la **preentrega hasta la entrega formal**. Cada grupo abre **un solo pull request (PR) por proyecto** en la primera etapa que presenta y usa ese mismo PR para todas las etapas siguientes.
 
-La mecánica es simple: se agrega un registro en [`data/entregables.yaml`](data/entregables.yaml) y el README se regenera con un script. Los cambios se integran mediante un **pull request (PR)**.
+El PR propone incorporar el proyecto al listado de entregables del cuatrimestre: se agrega un registro en [`data/entregables.yaml`](data/entregables.yaml) y se regenera el README. El código y los avances del proyecto se suben al **repo del grupo**.
 
 > 💡 Este documento está pensado para hacer el proceso **con un agente de código** (Claude Code, OpenCode, Cursor, etc.). Los pasos son los mismos a mano o con agente; al final hay un **prompt listo para copiar y pegar**.
 
@@ -10,9 +10,8 @@ La mecánica es simple: se agrega un registro en [`data/entregables.yaml`](data/
 
 Necesitás:
 
-- ✅ El entregable final de la materia **aprobado**.
 - ✅ Un repositorio **público** en GitHub con el proyecto (código, datos y documentación).
-- ✅ Los datos de todos los integrantes del grupo: nombre completo, mail FIUBA y padrón.
+- ✅ Los datos de todos los integrantes del grupo: nombre completo, mail FIUBA, padrón y usuario de GitHub.
 - ✅ [uv](https://docs.astral.sh/uv/) instalado para regenerar el README:
   ```bash
   curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -45,7 +44,7 @@ git switch -c nuevo-entregable-<titulo-corto>
 
 Ejemplo: `git switch -c nuevo-entregable-streamai`.
 
-> ⚠️ No trabajes sobre `main`: cada entrega va en su propia branch.
+> ⚠️ No trabajes sobre `main`: usá la misma branch para actualizar el PR del proyecto.
 
 ### 3 · Agregá tu registro en `data/entregables.yaml`
 
@@ -54,7 +53,7 @@ Abrí [`data/entregables.yaml`](data/entregables.yaml) y agregá tu proyecto **a
 ```yaml
 - repo: https://github.com/<usuario>/<repo>
   titulo: Nombre claro y descriptivo del proyecto
-  cuatrimestre: 2026 1C
+  cuatrimestre: 2026 2C
   descripcion: Qué hace el proyecto, con qué datos o herramientas y qué problema resuelve. 2 o 3 líneas.
   tags:
   - tag-tematico
@@ -94,38 +93,30 @@ El script lee el YAML y re-renderiza `README.md`. Si el YAML tiene un error de s
 ```bash
 git diff        # debe verse: tu registro en el YAML + tu fila nueva en README.md, nada más
 git add data/entregables.yaml README.md
-git commit -m "Nuevo entregable: <Título> (2026 1C)"
+git commit -m "Nuevo entregable: <Título> (<cuatrimestre>)"
 git push -u origin nuevo-entregable-<titulo-corto>
 ```
 
-### 6 · Abrí el pull request
+### 6 · Abrí el único PR del grupo
 
-Desde GitHub (te sugiere "Compare & pull request" tras el push) o con CLI:
+Un integrante abre el PR hacia `main` en `timmd-9216/timmd-entregables`. Completá la [plantilla](.github/pull_request_template.md) con la etapa, los enlaces al proyecto y a la versión que presentás, y la lista completa del grupo. **En la descripción, escribí el nombre y padrón de cada integrante y mencioná a cada compañero con su `@usuario` de GitHub**, como texto normal para que la mención funcione.
+
+También compartí el enlace con el grupo: [GitHub limita las notificaciones por mención](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#mentioning-people-and-teams) si tus compañeros no pertenecen a la organización. Cada integrante puede usar **Subscribe** en el PR para seguir la conversación.
+
+Desde GitHub, elegí **Compare & pull request** después del push. Si usás GitHub CLI:
 
 ```bash
 gh pr create --repo timmd-9216/timmd-entregables \
   --base main \
-  --title "Nuevo entregable: <Título> (2026 1C)" \
-  --body "$(cat <<'EOF'
-### Proyecto
-- **Título:**
-- **Cuatrimestre:** 2026 1C
-- **Repo del proyecto:**
-- **Integrantes:** (nombre — padrón)
-
-### Checklist
-- [ ] Agregué el registro en `data/entregables.yaml` con los datos de todo el grupo
-- [ ] Regeneré `README.md` con `uv run scripts/build.py readme` (el PR incluye el README actualizado)
-- [ ] El repo del proyecto es público y accesible
-- [ ] No toqué registros de otros proyectos
-EOF
-)"
+  --title "Nuevo entregable: <Título> (<cuatrimestre>)" \
+  --template .github/pull_request_template.md
 ```
 
-### 7 · Revisión y merge
+### 7 · Seguí la revisión y presentá las próximas etapas en el mismo PR
 
-- Los docentes revisamos el PR y podemos pedir ajustes (título, descripción, tags). Hacelos en la **misma branch**: el PR se actualiza solo.
-- Una vez aprobado, se hace merge y tu proyecto queda visible en la tabla.
+- **Cada etapa siguiente, incluida la entrega formal:** dejá un comentario en el mismo PR indicando la etapa y enlazando la versión que presentás en el repo del proyecto. Si hay ajustes al registro, hacelos en la misma branch y regenerá el README.
+- **Intercambio:** usá el PR para las consultas y devoluciones de la entrega. Para temas específicos del proyecto también podés abrir issues en su repo original y enlazarlos desde el PR para que el grupo y los docentes puedan seguirlos.
+- **Cierre:** mantené abierto el PR hasta la entrega formal. El equipo docente hace el merge después de revisar y aprobar el PR; ahí queda publicada la entrada en la tabla de `main`.
 - Si tu fork quedó desactualizado para una futura edición, sincronizalo antes: botón **Sync fork** en GitHub, o `git fetch upstream && git rebase upstream/main`.
 
 ## Sumarte a un proyecto que ya existe
@@ -134,7 +125,7 @@ Otra forma de aportar es **continuar un trabajo anterior** en vez de registrar u
 
 ### Caso A · Trabajás sobre el repo original del proyecto
 
-El proyecto sigue siendo el mismo: lo que cambia es el equipo. **No** se crea una fila nueva — se agrega tu entrada a la lista `alumnos` de esa fila (hacelo cuando tu aporte esté integrado en el repo original).
+El proyecto sigue siendo el mismo: lo que cambia es el equipo. **No** se crea una fila nueva: agregá a los nuevos integrantes a la lista `alumnos` de esa fila y conservá los integrantes originales. Si la continuación es la entrega de tu grupo, abrí el PR en la primera etapa y reutilizalo hasta la entrega formal.
 
 El aporte en sí se hace en el **repo del proyecto** (forkeándolo si hace falta, con tus propios PRs hacia él); la edición acá es solo el alta en la fila:
 
@@ -150,7 +141,7 @@ El aporte en sí se hace en el **repo del proyecto** (forkeándolo si hace falta
     padron: 200000
 ```
 
-En la descripción del PR aclará qué aportaste (continuación, fix, nueva feature).
+En la descripción del PR explicá qué aporta tu grupo (continuación, fix, nueva feature) y mencioná con `@usuario` a todos los compañeros que presentan esta entrega.
 
 ### Caso B · Arrancás un fork o repo nuevo con dirección propia
 
@@ -183,21 +174,24 @@ En la tabla, la fila nueva se muestra con un `↳ continúa de <repo-original>` 
 Quiero sumarme como contributor a un proyecto ya listado en timmd-9216/timmd-entregables.
 
 - Proyecto (título o repo, según aparece en la tabla): ...
-- Mis datos: Nombre Apellido — mail@fi.uba.ar — padrón
-- Qué aporté (1 línea): ...
+- Nuevos integrantes: Nombre Apellido — mail@fi.uba.ar — padrón — @usuario
+- Qué aportamos (1 línea): ...
 
-Hacé lo siguiente:
-1. Forkeá y cloná timmd-9216/timmd-entregables a mi cuenta si no lo tengo.
-2. Creá una branch nueva: sumo-contributor-<titulo-corto>.
-3. En data/entregables.yaml, buscá la fila de ese proyecto y agregá mi entrada a
-   la lista `alumnos`, respetando el formato (nombre, mail, padron). No toques
-   ningún otro registro ni campo.
-4. Corré `uv run scripts/build.py readme` para regenerar el README.
-5. Mostrame el diff: solo debe verse mi entrada en esa fila y la fila nueva del
-   README conmigo incluido.
-6. Commiteá con "Sumo contributor a <proyecto>: <Nombre>" y hacé push.
-7. Abrí un pull request hacia timmd-9216/timmd-entregables (base main) con ese
-   título y la descripción con lo que aporté.
+Si ya tenemos un PR para esta entrega, actualizá ese PR y su branch. Si es
+la primera etapa, forkeá y cloná timmd-9216/timmd-entregables a mi cuenta
+si no lo tengo y creá una branch nueva: sumo-contributor-<titulo-corto>.
+
+1. En data/entregables.yaml, buscá la fila de ese proyecto y agregá las entradas
+   de los nuevos integrantes a `alumnos`, respetando el formato (nombre, mail,
+   padron). No toques ningún otro registro ni campo.
+2. Corré `uv run scripts/build.py readme` para regenerar el README.
+3. Mostrame el diff: solo deben verse las altas en esa fila del YAML y la
+   misma fila actualizada en el README.
+4. Commiteá con "Sumo integrantes a <proyecto>" y hacé push.
+5. Si es la primera etapa, abrí el PR hacia timmd-9216/timmd-entregables
+   (base main). Usá la plantilla, explicá el aporte y listá a quienes
+   presentan esta entrega con su nombre, padrón y mención de GitHub.
+   Si ya existía el PR, avisá ahí de la actualización.
 ```
 
 ## Atajo: prompt para tu agente de código
@@ -205,19 +199,25 @@ Hacé lo siguiente:
 Copiá esto en tu agente (completá los `...`):
 
 ```text
-Quiero sumar mi proyecto de TIMMD al listado de entregables del repo timmd-9216/timmd-entregables.
+Quiero abrir el PR de mi grupo para presentar nuestro proyecto de TIMMD en timmd-9216/timmd-entregables.
 
 Datos del proyecto:
 - Título: ...
-- Cuatrimestre: 2026 1C
+- Cuatrimestre: ...
+- Etapa que presentamos ahora (por ejemplo, preentrega): ...
 - Repositorio del proyecto: https://github.com/...
+- Enlace a la versión presentada: ...
 - Descripción (2-3 líneas): ...
 - Tags temáticos (minúsculas): ...
-- Integrantes (todos): Nombre Apellido — mail@fi.uba.ar — padrón
+- Integrantes (todos): Nombre Apellido — mail@fi.uba.ar — padrón — @usuario
 
-Hacé lo siguiente:
-1. Si no tengo permisos de push en el repo, forkealo a mi cuenta y cloná mi fork
-   (usando gh si está disponible); si no, clonalo directo.
+Si el grupo ya tiene un PR de este proyecto para la cursada, dejá ahí un
+comentario con la etapa y el enlace a la versión presentada. Si hay cambios
+en la entrada, actualizá la misma branch y regenerá el README. No abras otro PR.
+
+Si es la primera etapa:
+1. Si no tengo permisos de push en el repo, forkealo a mi cuenta y cloná mi
+   fork (usando gh si está disponible); si no, clonalo directo.
 2. Creá una branch nueva: nuevo-entregable-<titulo-corto>.
 3. Agregá mi proyecto como nuevo registro al final de la lista `proyectos:` de
    data/entregables.yaml, copiando exactamente el formato de los registros
@@ -225,11 +225,11 @@ Hacé lo siguiente:
 4. Corré `uv sync` y después `uv run scripts/build.py readme` para regenerar el
    README. No edites README.md a mano: se genera desde el YAML.
 5. Mostrame el diff para revisar: solo deben cambiar data/entregables.yaml y README.md.
-6. Commiteá con el mensaje "Nuevo entregable: <Título> (2026 1C)" y hacé push.
-7. Abrí un pull request hacia timmd-9216/timmd-entregables (base main) con título
-   "Nuevo entregable: <Título> (2026 1C)" y descripción con los datos del proyecto
-   y el checklist: registro agregado, README regenerado, repo público, registros
-   existentes intactos.
+6. Commiteá con el mensaje "Nuevo entregable: <Título> (<cuatrimestre>)" y hacé push.
+7. Abrí el PR hacia timmd-9216/timmd-entregables (base main) con el mismo
+   título. Completá .github/pull_request_template.md con los datos del proyecto
+   y la etapa. Listá a todos los integrantes con nombre y padrón y escribí
+   cada @usuario como mención en la descripción, fuera de los bloques de código.
 
 Antes de cada paso irreversible (push, PR) confirmame qué vas a hacer.
 ```
@@ -239,11 +239,14 @@ Antes de cada paso irreversible (push, PR) confirmame qué vas a hacer.
 **¿Puedo editar `README.md` directamente?**
 No. Se genera desde el YAML con `uv run scripts/build.py readme`; una edición a mano se pisa en la próxima regeneración y el PR no pasa revisión.
 
-**Somos 3 integrantes, ¿hacemos 3 registros?**
-No: un registro por proyecto, con los 3 integrantes en la lista `alumnos`.
+**Somos 3 integrantes, ¿hacemos 3 PRs?**
+No: un PR y un registro por proyecto, con los 3 integrantes en la lista `alumnos` y mencionados en la descripción del PR.
+
+**Ya abrimos el PR de la preentrega; ¿abrimos otro para la entrega formal?**
+No. Comentá la entrega formal y enlazá la versión que están presentando en el mismo PR.
 
 **Mi repo del proyecto es privado.**
-Hacelo público, o conversalo con los docentes para que agreguen el registro por vos.
+Hacelo público o consultá con los docentes cómo proceder antes de abrir el PR.
 
 **¿Puedo sumar un proyecto de un cuatrimestre anterior que no está en la lista?**
 ¡Sí! Es exactamente el caso pensado para el PR: usá el `cuatrimestre` correspondiente en tu registro.
