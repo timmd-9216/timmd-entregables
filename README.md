@@ -4,7 +4,7 @@ Repositorio con el listado de los proyectos entregados por los alumnos de la mat
 
 La idea es que los trabajos no queden aislados en repos individuales: este listado sirve para **seguir proyectos anteriores, retomarlos y construir sobre ellos, unificar esfuerzos entre grupos y compartir lo aprendido** entre cuatrimestres.
 
-Los entregables de los próximos cuatrimestres se suman a esta tabla mediante un **pull request** a este repositorio.
+Para presentar un proyecto, el grupo abre **un solo pull request** en este repositorio y lo usa desde la primera preentrega hasta la entrega formal.
 
 **9 proyectos** · 18 integrantes
 
@@ -20,11 +20,11 @@ Los entregables de los próximos cuatrimestres se suman a esta tabla mediante un
 | **Cambio de Curso — FIUBA** | `2026 1C` `fiuba` | Web para coordinar cambios de comisión entre estudiantes de FIUBA. | Martina Caffoz | [mcaffoz@fi.uba.ar](mailto:mcaffoz@fi.uba.ar) | [martinacaffoz/cambio-de-curso-fiuba-v2](https://github.com/martinacaffoz/cambio-de-curso-fiuba-v2) |
 | **Nexo IA** | `2026 1C` `machine-learning` | Asistente de análisis comercial con IA (Next.js + FastAPI + OpenAI). | Facundo de Bonis | [fdebonis@fi.uba.ar](mailto:fdebonis@fi.uba.ar) | [fadb98-netizen/nexo-ia](https://github.com/fadb98-netizen/nexo-ia) |
 
-## Sumá tu proyecto
+## Presentá tu proyecto
 
-¿Aprobaste el taller? Podés sumar tu proyecto a esta tabla, o sumarte como contributor a uno ya listado.
+Un integrante abre el PR y menciona a todos sus compañeros con `@usuario` de GitHub en la descripción. Usen ese mismo PR para avisar de cada etapa y seguir las devoluciones.
 
-→ [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo sumarlo con un pull request: pasos manuales y un prompt listo para hacerlo con tu agente de código.
+→ [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo entregar un proyecto nuevo o continuar uno ya listado.
 
 ---
 

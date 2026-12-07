@@ -487,11 +487,12 @@ def render_readme(doc):
 
     lineas += [
         "",
-        "## Sumá tu proyecto",
+        "## Presentá tu proyecto",
         "",
-        "¿Aprobaste el taller? Podés sumar tu proyecto a esta tabla, o sumarte como contributor a uno ya listado.",
+        "Un integrante abre el PR y menciona a todos sus compañeros con `@usuario` de GitHub en la descripción. "
+        "Usen ese mismo PR para avisar de cada etapa y seguir las devoluciones.",
         "",
-        "→ [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo sumarlo con un pull request: pasos manuales y un prompt listo para hacerlo con tu agente de código.",
+        "→ [CONTRIBUTING.md](CONTRIBUTING.md) explica cómo entregar un proyecto nuevo o continuar uno ya listado.",
     ]
 
     lineas += [
