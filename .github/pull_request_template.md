@@ -6,6 +6,8 @@
 - **Etapa que presentás:** <!-- Por ejemplo: preentrega o entrega formal -->
 - **Enlace a la versión presentada:** <!-- Por ejemplo, un enlace al commit del repo del proyecto. -->
 
+<!-- Si ya estás haciendo la entrega formal, agregá esta línea a la descripción: Entrega formal — <enlace al commit del proyecto> -->
+
 ### Integrantes
 
 <!-- Incluí a todo el grupo. Escribí las menciones reales de GitHub como texto normal. -->
@@ -19,4 +21,4 @@
 - [ ] El repositorio del proyecto es público y accesible.
 - [ ] No modifiqué registros de otros proyectos.
 
-<!-- Usá el mismo PR para las etapas siguientes y para enlazar los issues del proyecto que correspondan. -->
+<!-- Si empezaste con una preentrega, anunciá la entrega formal en un comentario nuevo de este mismo PR usando esa misma línea. Enlazá acá los issues del proyecto que correspondan. -->
