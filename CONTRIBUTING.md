@@ -10,12 +10,17 @@ El PR propone incorporar el proyecto al listado de entregables del cuatrimestre:
 
 Necesitás:
 
-- ✅ Un repositorio **público** en GitHub con el proyecto (código, datos y documentación).
+- ✅ Un repositorio **público** en GitHub con el código y la documentación del proyecto.
 - ✅ Los datos de todos los integrantes del grupo: nombre completo, mail FIUBA, padrón y usuario de GitHub.
 - ✅ [uv](https://docs.astral.sh/uv/) instalado para regenerar el README:
   ```bash
   curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
+
+**Datos del proyecto:** no hace falta subir el dataset completo al repo público.
+Pueden incluir un dataset demo o simulado que permita mostrar el funcionamiento del proyecto
+e indicar en el README cómo usarlo. Si el dataset original es necesario para la corrección,
+pueden compartirlo por privado con el equipo docente.
 
 ## El flujo, paso a paso
 
@@ -114,7 +119,12 @@ gh pr create --repo timmd-9216/timmd-entregables \
 
 ### 7 · Seguí la revisión y presentá las próximas etapas en el mismo PR
 
-- **Cada etapa siguiente, incluida la entrega formal:** dejá un comentario en el mismo PR indicando la etapa y enlazando la versión que presentás en el repo del proyecto. Si hay ajustes al registro, hacelos en la misma branch y regenerá el README.
+- **Cada etapa siguiente:** dejá un comentario en el mismo PR indicando la etapa y enlazando la versión que presentás en el repo del proyecto. Si hay ajustes al registro, hacelos en la misma branch y regenerá el README.
+- **Entrega formal:** usá la línea `Entrega formal — <enlace al commit del proyecto>`.
+  Ponela en la descripción al abrir el PR si es la primera presentación, o en un comentario nuevo
+  del mismo PR si ya hiciste una preentrega. Enlazá el commit del repo de tu proyecto, no una rama
+  ni un commit del catálogo. La fecha de presentación es la de apertura del PR o la del comentario,
+  según corresponda, aunque el merge se haga después.
 - **Intercambio:** usá el PR para las consultas y devoluciones de la entrega. Para temas específicos del proyecto también podés abrir issues en su repo original y enlazarlos desde el PR para que el grupo y los docentes puedan seguirlos.
 - **Cierre:** mantené abierto el PR hasta la entrega formal. El equipo docente hace el merge después de revisar y aprobar el PR; ahí queda publicada la entrada en la tabla de `main`.
 - Si tu fork quedó desactualizado para una futura edición, sincronizalo antes: botón **Sync fork** en GitHub, o `git fetch upstream && git rebase upstream/main`.
@@ -191,7 +201,9 @@ si no lo tengo y creá una branch nueva: sumo-contributor-<titulo-corto>.
 5. Si es la primera etapa, abrí el PR hacia timmd-9216/timmd-entregables
    (base main). Usá la plantilla, explicá el aporte y listá a quienes
    presentan esta entrega con su nombre, padrón y mención de GitHub.
-   Si ya existía el PR, avisá ahí de la actualización.
+   Si ya existía el PR, avisá ahí de la actualización. Para la entrega
+   formal, usá "Entrega formal — <enlace al commit del proyecto>" en la
+   descripción del PR nuevo o en un comentario si ya estaba abierto.
 ```
 
 ## Atajo: prompt para tu agente de código
@@ -212,8 +224,10 @@ Datos del proyecto:
 - Integrantes (todos): Nombre Apellido — mail@fi.uba.ar — padrón — @usuario
 
 Si el grupo ya tiene un PR de este proyecto para la cursada, dejá ahí un
-comentario con la etapa y el enlace a la versión presentada. Si hay cambios
-en la entrada, actualizá la misma branch y regenerá el README. No abras otro PR.
+comentario con la etapa y el enlace a la versión presentada. Si es la
+entrega formal, usá "Entrega formal — <enlace al commit del proyecto>".
+Si hay cambios en la entrada, actualizá la misma branch y regenerá el README.
+No abras otro PR.
 
 Si es la primera etapa:
 1. Si no tengo permisos de push en el repo, forkealo a mi cuenta y cloná mi
@@ -228,8 +242,10 @@ Si es la primera etapa:
 6. Commiteá con el mensaje "Nuevo entregable: <Título> (<cuatrimestre>)" y hacé push.
 7. Abrí el PR hacia timmd-9216/timmd-entregables (base main) con el mismo
    título. Completá .github/pull_request_template.md con los datos del proyecto
-   y la etapa. Listá a todos los integrantes con nombre y padrón y escribí
-   cada @usuario como mención en la descripción, fuera de los bloques de código.
+   y la etapa. Si ya es la entrega formal, incluí en la descripción
+   "Entrega formal — <enlace al commit del proyecto>". Listá a todos los
+   integrantes con nombre y padrón y escribí cada @usuario como mención
+   en la descripción, fuera de los bloques de código.
 
 Antes de cada paso irreversible (push, PR) confirmame qué vas a hacer.
 ```
@@ -243,7 +259,7 @@ No. Se genera desde el YAML con `uv run scripts/build.py readme`; una edición a
 No: un PR y un registro por proyecto, con los 3 integrantes en la lista `alumnos` y mencionados en la descripción del PR.
 
 **Ya abrimos el PR de la preentrega; ¿abrimos otro para la entrega formal?**
-No. Comentá la entrega formal y enlazá la versión que están presentando en el mismo PR.
+No. En el mismo PR, dejá un comentario con `Entrega formal — <enlace al commit del proyecto>`.
 
 **Mi repo del proyecto es privado.**
 Hacelo público o consultá con los docentes cómo proceder antes de abrir el PR.
