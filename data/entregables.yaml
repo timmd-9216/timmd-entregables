@@ -139,3 +139,15 @@ proyectos:
   - nombre: Facundo de Bonis
     mail: fdebonis@fi.uba.ar
     padron: 105106
+- repo: https://github.com/soficomuzzi/Proyecto-Entrenamiento
+  titulo: A TU RITMO — Generador Inteligente de Rutinas
+  cuatrimestre: 2026 2C
+  descripcion: Aplicación web híbrida que combina filtrado determinístico sobre 876 ejercicios con modelos Gemma vía OpenRouter para generar rutinas personalizadas y seguras.
+  tags:
+  - llm
+  - fitness
+  - streamlit
+  alumnos:
+  - nombre: Sofía Comuzzi Scalera
+    mail: scomuzzi@fi.uba.ar
+    padron: 110638

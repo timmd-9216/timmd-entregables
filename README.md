@@ -6,7 +6,7 @@ La idea es que los trabajos no queden aislados en repos individuales: este lista
 
 Para presentar un proyecto, el grupo abre **un solo pull request** en este repositorio y lo usa desde la primera preentrega hasta la entrega formal.
 
-**9 proyectos** · 18 integrantes
+**10 proyectos** · 19 integrantes
 
 | Proyecto | Tags | Descripción | Alumnos | Contacto | Repositorio |
 |:---------|:-----|:------------|:--------|:---------|:------------|
@@ -19,6 +19,7 @@ Para presentar un proyecto, el grupo abre **un solo pull request** en este repos
 | **FIUBA Assistant** | `2026 1C` `fiuba` | Asistente local RAG que responde preguntas sobre tus apuntes, con fuentes visibles. | Juan Ignacio Baserga | [jbaserga@fi.uba.ar](mailto:jbaserga@fi.uba.ar) | [JuaniBaserga/fiuba-local-assistant](https://github.com/JuaniBaserga/fiuba-local-assistant) |
 | **Cambio de Curso — FIUBA** | `2026 1C` `fiuba` | Web para coordinar cambios de comisión entre estudiantes de FIUBA. | Martina Caffoz | [mcaffoz@fi.uba.ar](mailto:mcaffoz@fi.uba.ar) | [martinacaffoz/cambio-de-curso-fiuba-v2](https://github.com/martinacaffoz/cambio-de-curso-fiuba-v2) |
 | **Nexo IA** | `2026 1C` `machine-learning` | Asistente de análisis comercial con IA (Next.js + FastAPI + OpenAI). | Facundo de Bonis | [fdebonis@fi.uba.ar](mailto:fdebonis@fi.uba.ar) | [fadb98-netizen/nexo-ia](https://github.com/fadb98-netizen/nexo-ia) |
+| **A TU RITMO — Generador Inteligente de Rutinas** | `2026 2C` `llm` `fitness` `streamlit` | Aplicación web híbrida que combina filtrado determinístico sobre 876 ejercicios con modelos Gemma vía OpenRouter para generar rutinas personalizadas y seguras. | Sofía Comuzzi Scalera | [scomuzzi@fi.uba.ar](mailto:scomuzzi@fi.uba.ar) | [soficomuzzi/Proyecto-Entrenamiento](https://github.com/soficomuzzi/Proyecto-Entrenamiento) |
 
 ## Presentá tu proyecto
 
